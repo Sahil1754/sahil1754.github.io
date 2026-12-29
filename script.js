@@ -605,11 +605,13 @@ function initProjectModals() {
   const slideCards = [
     document.getElementById('project-slide-0'),
     document.getElementById('project-slide-1'),
-    document.getElementById('project-slide-2')
+    document.getElementById('project-slide-2'),
+    document.getElementById('project-slide-3'),
+    document.getElementById('project-slide-4')
   ];
 
   let currentSlide = 0;
-  const totalSlides = 3;
+  const totalSlides = slideCards.length;
 
   function setSlide(index) {
     currentSlide = (index + totalSlides) % totalSlides;
@@ -648,8 +650,69 @@ function initProjectModals() {
     });
   });
 
-  // Project specification dictionary from real resume
+  // Project specification dictionary
   const projectsData = {
+    aetherdora: {
+      badge: 'AI OPERATING ECOSYSTEM',
+      title: 'AETHERDORA',
+      subtitle: 'FastAPI • Python • React • TypeScript • React Native (Expo) • SQLAlchemy',
+      image: 'assets/images/aetherdora-preview.svg',
+      repoUrl: 'https://github.com/Sahil1754',
+      repoLabel: 'GitHub Profile',
+      simLabel: 'AETHER CORE Router:',
+      simBtn: 'Simulate Multi-Agent Query',
+      simToastAlert: '✦ AETHER CORE: Routing request across Coding & Research agents with local-only privacy policy active...',
+      simToastSuccess: '✅ NEXUS SYNC Complete: Response streamed via SSE and synced to desktop & mobile queues.',
+      specs: [
+        {
+          title: 'AETHER CORE Multi-Agent Brain',
+          desc: '8 specialized agents (research, coding, planning, knowledge, productivity, science, device, security) with strict tool allowlists, SSE streaming, and privacy-first model routing.'
+        },
+        {
+          title: 'AETHER VOICE & NEXUS SYNC',
+          desc: 'Real-time voice state machine with edge-tts synthesis and VAD, paired with WebSocket cross-device sync and persistent offline queues for desktop and mobile.'
+        },
+        {
+          title: 'Identity, Security & Database',
+          desc: 'SQLAlchemy 2.x (SQLite WAL / PostgreSQL) with Alembic migrations, Argon2id password hashing, HS256 JWT rotation with replay detection, rate limiting, and audit logs.'
+        },
+        {
+          title: 'Cross-Platform & Automation',
+          desc: 'React + TypeScript + Vite dashboard, React Native (Expo SDK 52) mobile app, Windows desktop tray launcher, Docker Compose, and allowlisted device automation with kill switch.'
+        }
+      ]
+    },
+    factorymind: {
+      badge: 'INDUSTRIAL AI & IIOT PLATFORM',
+      title: 'FactoryMind AI',
+      subtitle: 'Java 21 Edge Gateway • Python FastAPI • SHAP XAI • Three.js • Flutter',
+      image: 'assets/images/factorymind-preview.svg',
+      repoUrl: 'https://github.com/Sahil1754/FactoryMind-',
+      repoLabel: 'GitHub Repository',
+      liveUrl: 'https://sahil1754.github.io/FactoryMind-/',
+      simLabel: 'Predictive Fault Engine:',
+      simBtn: 'Simulate Bearing Fault Alert',
+      simToastAlert: '🏭 FactoryMind AI: BPFO harmonic spike detected at 184 Hz on CNC-04! RUL dropped to 142 hrs.',
+      simToastSuccess: '✅ SHAP Diagnostics Ready: Outer-race bearing wear confirmed — maintenance work order queued.',
+      specs: [
+        {
+          title: 'Dual-Language IIoT Architecture',
+          desc: 'Pure Java 21 concurrent edge gateway (IndustrialEdgeGateway.java) streams live PLC sensor frames into a Python FastAPI predictive maintenance backend.'
+        },
+        {
+          title: 'ML Diagnostics, SHAP XAI & RUL',
+          desc: 'Real-time anomaly scoring, multi-class fault classification (bearing wear, thermal overload, electrical imbalance), SHAP feature impacts, and Remaining Useful Life estimation.'
+        },
+        {
+          title: '3D WebGL Twin & FFT Spectrogram',
+          desc: 'Interactive Three.js CNC spindle assembly with hotspot inspection, 60 FPS HTML5 Canvas FFT vibration spectrogram (1X/2X/3X/BPFO), and Web Audio alert synthesis.'
+        },
+        {
+          title: 'Security Gateway, Copilot & Mobile',
+          desc: 'Role-based industrial login portal, telemetry-grounded AI Plant Copilot, MTBF/MTTR analytics, work-order dispatch, and Flutter/Riverpod companion app.'
+        }
+      ]
+    },
     hospital: {
       badge: 'ENTERPRISE WINDOWS APP',
       title: 'Hospital Bed Management System',
@@ -736,10 +799,10 @@ function initProjectModals() {
     }
   };
 
-  let activeProjectKey = 'hospital';
+  let activeProjectKey = 'aetherdora';
 
   function populateModal(projKey) {
-    const data = projectsData[projKey] || projectsData.hospital;
+    const data = projectsData[projKey] || projectsData.aetherdora;
     activeProjectKey = projKey;
 
     const badgeEl = document.getElementById('modal-project-badge');
@@ -748,6 +811,8 @@ function initProjectModals() {
     const imgEl = document.getElementById('modal-preview-image');
     const gridEl = document.getElementById('modal-details-grid');
     const simLabelEl = document.getElementById('modal-sim-label');
+    const repoLinkEl = document.getElementById('modal-repo-link');
+    const liveLinkEl = document.getElementById('modal-live-link');
 
     if (badgeEl) badgeEl.textContent = data.badge;
     if (titleEl) titleEl.textContent = data.title;
@@ -758,6 +823,19 @@ function initProjectModals() {
     }
     if (simLabelEl) simLabelEl.textContent = data.simLabel;
     if (simTriggerBtn) simTriggerBtn.textContent = data.simBtn;
+
+    if (repoLinkEl) {
+      repoLinkEl.href = data.repoUrl || 'https://github.com/Sahil1754';
+      repoLinkEl.textContent = data.repoLabel || 'GitHub Profile';
+    }
+    if (liveLinkEl) {
+      if (data.liveUrl) {
+        liveLinkEl.href = data.liveUrl;
+        liveLinkEl.style.display = 'inline-flex';
+      } else {
+        liveLinkEl.style.display = 'none';
+      }
+    }
 
     if (gridEl) {
       gridEl.innerHTML = data.specs
