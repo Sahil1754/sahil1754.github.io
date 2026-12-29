@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="fm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c1a"/>
+      <stop offset="100%" stop-color="#0c1b36"/>
+    </linearGradient>
+    <linearGradient id="fm-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(22, 123, 255, 0.16)"/>
+      <stop offset="100%" stop-color="rgba(0, 255, 224, 0.06)"/>
+    </linearGradient>
+    <linearGradient id="fm-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ffe0"/>
+      <stop offset="60%" stop-color="#167bff"/>
+      <stop offset="100%" stop-color="#ff3366"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect width="400" height="240" rx="12" fill="url(#fm-bg)" stroke="rgba(0, 255, 224, 0.36)" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="400" height="32" rx="12" fill="#091326"/>
+  <rect x="0" y="24" width="400" height="8" fill="#091326"/>
+  <circle cx="18" cy="16" r="4.5" fill="#ff5f56"/>
+  <circle cx="32" cy="16" r="4.5" fill="#ffbd2e"/>
+  <circle cx="46" cy="16" r="4.5" fill="#27c93f"/>
+  <text x="68" y="20" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">FactoryMind AI — Predictive Manufacturing Console</text>
+  <rect x="330" y="9" width="56" height="15" rx="7.5" fill="rgba(0, 255, 224, 0.14)" stroke="rgba(0, 255, 224, 0.45)" stroke-width="0.8"/>
+  <text x="358" y="20" fill="#00ffe0" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" text-anchor="middle">LIVE IIoT</text>
+
+  <!-- KPI Row -->
+  <g transform="translate(16, 42)">
+    <rect x="0" y="0" width="114" height="46" rx="8" fill="url(#fm-card)" stroke="rgba(0, 255, 157, 0.32)" stroke-width="1"/>
+    <text x="10" y="16" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="8.2" font-weight="600">FLEET HEALTH</text>
+    <text x="10" y="36" fill="#00ff9d" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800">94.8%</text>
+    <text x="104" y="35" fill="#00ff9d" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="600" text-anchor="end">6 Assets</text>
+
+    <rect x="126" y="0" width="114" height="46" rx="8" fill="url(#fm-card)" stroke="rgba(255, 189, 46, 0.35)" stroke-width="1"/>
+    <text x="136" y="16" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="8.2" font-weight="600">EST. RUL (CNC-04)</text>
+    <text x="136" y="36" fill="#ffbd2e" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800">142 hrs</text>
+
+    <rect x="252" y="0" width="116" height="46" rx="8" fill="url(#fm-card)" stroke="rgba(255, 51, 102, 0.38)" stroke-width="1"/>
+    <text x="262" y="16" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="8.2" font-weight="600">BPFO ANOMALY</text>
+    <text x="262" y="36" fill="#ff3366" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800">184 Hz</text>
+  </g>
+
+  <!-- FFT Spectrogram Box -->
+  <g transform="translate(16, 98)">
+    <rect x="0" y="0" width="222" height="128" rx="8" fill="rgba(5, 10, 24, 0.92)" stroke="rgba(22, 123, 255, 0.35)" stroke-width="1"/>
+    <text x="12" y="18" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="700">FFT HARMONIC VIBRATION SPECTROGRAM</text>
+    <text x="210" y="18" fill="#00ffe0" font-family="'Segoe UI', sans-serif" font-size="7.5" text-anchor="end">60 FPS</text>
+
+    <!-- Grid Lines -->
+    <line x1="12" y1="36" x2="210" y2="36" stroke="rgba(255,255,255,0.06)"/>
+    <line x1="12" y1="58" x2="210" y2="58" stroke="rgba(255,255,255,0.06)"/>
+    <line x1="12" y1="80" x2="210" y2="80" stroke="rgba(255,255,255,0.06)"/>
+    <line x1="12" y1="102" x2="210" y2="102" stroke="rgba(255,255,255,0.12)"/>
+
+    <!-- Spectrum Bars -->
+    <rect x="20" y="88" width="8" height="14" rx="2" fill="#167bff"/>
+    <rect x="34" y="54" width="8" height="48" rx="2" fill="#00ffe0"/>
+    <rect x="48" y="84" width="8" height="18" rx="2" fill="#167bff"/>
+    <rect x="62" y="76" width="8" height="26" rx="2" fill="#38bdf8"/>
+    <rect x="76" y="64" width="8" height="38" rx="2" fill="#00ffe0"/>
+    <rect x="90" y="86" width="8" height="16" rx="2" fill="#167bff"/>
+    <rect x="104" y="70" width="8" height="32" rx="2" fill="#8b35ff"/>
+    <rect x="118" y="84" width="8" height="18" rx="2" fill="#167bff"/>
+    <rect x="132" y="80" width="8" height="22" rx="2" fill="#38bdf8"/>
+    <rect x="146" y="34" width="8" height="68" rx="2" fill="#ff3366"/>
+    <rect x="160" y="76" width="8" height="26" rx="2" fill="#ffbd2e"/>
+    <rect x="174" y="86" width="8" height="16" rx="2" fill="#167bff"/>
+    <rect x="188" y="78" width="8" height="24" rx="2" fill="#00ffe0"/>
+
+    <!-- Waveform Overlay -->
+    <polyline points="12,96 28,88 38,52 48,88 70,76 80,62 96,88 108,68 124,86 142,78 150,32 162,74 180,86 194,76 210,92" fill="none" stroke="url(#fm-wave)" stroke-width="1.5" opacity="0.85"/>
+
+    <text x="38" y="116" fill="#00ffe0" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">1X</text>
+    <text x="80" y="116" fill="#38bdf8" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">2X</text>
+    <text x="108" y="116" fill="#ab66ff" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">3X</text>
+    <text x="150" y="116" fill="#ff3366" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" text-anchor="middle">BPFO</text>
+  </g>
+
+  <!-- Right Stack: 3D Twin + Architecture -->
+  <g transform="translate(248, 98)">
+    <rect x="0" y="0" width="136" height="128" rx="8" fill="rgba(5, 10, 24, 0.92)" stroke="rgba(139, 53, 255, 0.35)" stroke-width="1"/>
+    <text x="12" y="18" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="8.8" font-weight="700">3D CNC TWIN</text>
+
+    <!-- Stylized Bearing / Spindle Wireframe -->
+    <circle cx="68" cy="54" r="24" fill="none" stroke="#167bff" stroke-width="1.6" stroke-dasharray="4 2"/>
+    <circle cx="68" cy="54" r="15" fill="rgba(0, 255, 224, 0.08)" stroke="#00ffe0" stroke-width="1.5"/>
+    <circle cx="68" cy="54" r="5" fill="#00ffe0"/>
+    <circle cx="88" cy="40" r="4" fill="#ff3366"/>
+    <line x1="91" y1="38" x2="108" y2="30" stroke="#ff3366" stroke-width="1"/>
+    <text x="110" y="32" fill="#ff3366" font-family="'Segoe UI', sans-serif" font-size="7" font-weight="700">HOT</text>
+
+    <!-- Tech Pills -->
+    <rect x="10" y="88" width="116" height="14" rx="4" fill="rgba(0, 255, 224, 0.12)" stroke="rgba(0, 255, 224, 0.3)" stroke-width="0.7"/>
+    <text x="68" y="98" fill="#00ffe0" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">Java 21 Edge + FastAPI</text>
+    <rect x="10" y="107" width="116" height="14" rx="4" fill="rgba(139, 53, 255, 0.14)" stroke="rgba(139, 53, 255, 0.35)" stroke-width="0.7"/>
+    <text x="68" y="117" fill="#d8b4fe" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">SHAP XAI • Three.js • Flutter</text>
+  </g>
+</svg>
